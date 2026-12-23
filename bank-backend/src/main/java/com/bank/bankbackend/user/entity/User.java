@@ -35,7 +35,8 @@ public class User {
     private String country;
     private String postalCode;
 
-    private String role;
+    @Column(nullable = false)
+    private String role = "CUSTOMER";
 
     private boolean active = true;
     private boolean emailVerified = false;
@@ -53,6 +54,7 @@ public class User {
         this.username = username;
         this.email = email;
         this.password = password;
+        this.role = "CUSTOMER";      // server-owned default; never client-supplied
         this.active = true;          // default values
         this.emailVerified = false;
         this.mfaEnabled = false;
