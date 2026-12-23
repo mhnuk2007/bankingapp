@@ -59,7 +59,7 @@ bankingapp/
 
 ### Prerequisites
 
-For the container setup, install Docker with Compose. For local development, use JDK 17, the included Maven wrapper, PostgreSQL 16 and MailHog. The [frontend setup](bank-frontend/README.md#getting-started) lists compatible Node.js versions and the current npm dependency conflict ([#60](https://github.com/mhnuk2007/bankingapp/issues/60)).
+For the container setup, install Docker with Compose. For local development, use JDK 17, the included Maven wrapper, PostgreSQL 16 and MailHog. The [frontend setup](bank-frontend/README.md#getting-started) lists compatible Node.js versions.
 
 ### 🐳 Quick Start (Docker Compose)
 
@@ -150,7 +150,7 @@ The [backend test notes](bank-backend/README.md#testing) explain why the bootstr
 * See open security issues (`area: security`) in [GitHub Issues](https://github.com/mhnuk2007/bankingapp/issues) before any real-data deployment.
 
 ## 🤝 Contributing
-Contributions are welcome! Please check open issues first, fork the repository, and submit a pull request for any bug fix or enhancement.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, check open issues, fork the repository, and submit a pull request for any bug fix or enhancement. Participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md), and security problems should be reported privately per [SECURITY.md](SECURITY.md).
 
 ## 📄 License
 This project is open-source and available under the MIT License.
