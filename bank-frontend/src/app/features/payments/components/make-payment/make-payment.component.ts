@@ -34,10 +34,15 @@ export class MakePaymentComponent implements OnInit, OnDestroy {
     private billerSubscription?: Subscription;
 
     ngOnInit(): void {
-        const fromAccountId = this.route.snapshot.queryParamMap.get('fromAccount');
+        const preselected = Number(this.route.snapshot.queryParamMap.get('fromAccount'));
+        const fromAccountId = Number.isInteger(preselected) && preselected > 0 ? preselected : null;
 
         this.accountApi.getAllAccounts(0, 100).subscribe(response => {
           this.accounts.set(response.content);
+          const selected = this.paymentForm?.value.fromAccount;
+          if (selected != null && !response.content.some(account => account.id === selected)) {
+            this.paymentForm.patchValue({ fromAccount: null });
+          }
         });
 
         const pageable: Pageable = { page: 0, size: 100 };
@@ -152,6 +157,12 @@ export class MakePaymentComponent implements OnInit, OnDestroy {
         // Logic is handled by valueChanges subscription
     }
 
+    accountLabel(account: Account): string {
+        const suffix = account.accountNumber?.slice(-4);
+        const name = account.nickname?.trim() || 'Account';
+        return suffix ? `${name} ••••${suffix}` : name;
+    }
+
     onSubmit(): void {
         if (this.paymentForm.invalid) {
             return;
@@ -162,7 +173,13 @@ export class MakePaymentComponent implements OnInit, OnDestroy {
 
         const tab = this.selectedTab();
         const formValue = this.paymentForm.value;
-        const accountId = formValue.fromAccount;
+        const accountId = Number(formValue.fromAccount);
+        if (!Number.isInteger(accountId) || accountId <= 0
+            || !this.accounts().some(account => account.id === accountId)) {
+            this.isLoading.set(false);
+            this.error.set('Please select a valid source account.');
+            return;
+        }
         let request;
 
         if (tab === 'utility') {

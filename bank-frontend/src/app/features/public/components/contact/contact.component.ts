@@ -81,7 +81,6 @@ export class ContactComponent {
 
             // Simulate API call
             setTimeout(() => {
-                console.log('Contact form submitted:', formValue);
                 this.isSubmitting.set(false);
                 this.isSubmitted.set(true);
                 this.contactForm.reset();

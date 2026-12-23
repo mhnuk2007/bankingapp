@@ -72,7 +72,6 @@ export class TwoFactorComponent {
             const otp = `${digit1}${digit2}${digit3}${digit4}${digit5}${digit6}`;
             const sessionId = this.authStore.sessionId();
 
-            console.log('Submitting OTP', { otp, sessionId });
 
             if (sessionId) {
                 this.authStore.verifyOtp({ sessionId, otp });

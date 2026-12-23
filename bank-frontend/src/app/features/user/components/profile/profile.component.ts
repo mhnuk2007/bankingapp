@@ -500,7 +500,6 @@ export class ProfileComponent implements OnInit {
     }
 
     protected logAvatarUrl(url: string | undefined | null): string {
-        console.log('Current avatar URL from store:', url);
         return '';
     }
 }
