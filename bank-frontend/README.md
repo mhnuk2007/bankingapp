@@ -6,7 +6,7 @@
 ![RxJS](https://img.shields.io/badge/RxJS-7.x-purple)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-Angular client for the [banking application](../README.md). Use synthetic data with a local [Spring Boot API](../bank-backend/README.md). The dashboard mixes account responses with sample activity, and payment and transfer forms have known selection issues.
+Angular client for the [banking application](../README.md). Use synthetic data with a local [Spring Boot API](../bank-backend/README.md). The dashboard mixes account responses with sample activity, and transfer forms have known selection issues.
 
 ## Getting started
 
@@ -19,9 +19,7 @@ cd bank-frontend
 npm ci
 ```
 
-> **Known install failure ([#60](https://github.com/mhnuk2007/bankingapp/issues/60)).** The lockfile pairs `@angular/animations@21.1.4` with `@angular/core@21.1.1`. Animations requires core `21.1.4`, so npm can stop with `ERESOLVE`. Report this separately from build and test failures. An installation that bypasses peer checks cannot verify the lockfile.
-
-After dependencies install, run `npm start` from `bank-frontend/` and open `http://localhost:4200/`. For the container setup, follow the [root Compose instructions](../README.md). The [frontend Dockerfile](Dockerfile) currently uses `npm install`, so its build is a separate check.
+After dependencies install, run `npm start` from `bank-frontend/` and open `http://localhost:4200/`. For the container setup, follow the [root Compose instructions](../README.md). The [frontend Dockerfile](Dockerfile) uses `npm ci` and an explicit production build, so its build is a separate check.
 
 ## Screens and limitations
 
@@ -35,7 +33,7 @@ The [application routes](src/app/app.routes.ts) load standalone feature areas un
 | `/transactions` | A paginated list with page-size controls. Search, filters and exports have no controls on this screen. Failed status styling, empty results and narrow screens need work ([#62](https://github.com/mhnuk2007/bankingapp/issues/62)). |
 | `/transfers/create` | Internal, external, scheduled and recurring forms. External mode includes a saved beneficiary selector. Scheduled and recurring forms can supply both an account ID and a number ([#59](https://github.com/mhnuk2007/bankingapp/issues/59)). |
 | `/transfers`, `/transfers/:id/receipt` | Transfer list and receipts. The list can default a missing status to completed and omit cancellation for scheduled transfers. Stored schedules have no execution worker ([#20](https://github.com/mhnuk2007/bankingapp/issues/20)). |
-| `/payments/make-payment` | Utility, bill and merchant forms. The visible source can differ from the submitted `accountId` ([#58](https://github.com/mhnuk2007/bankingapp/issues/58)). Amount validation and confirmation are tracked in [#46](https://github.com/mhnuk2007/bankingapp/issues/46). |
+| `/payments/make-payment` | Utility, bill and merchant forms. The selected source account is the one submitted, with masked account labels. Amount validation and confirmation are tracked in [#46](https://github.com/mhnuk2007/bankingapp/issues/46). |
 | `/payments/scheduled` | List, create and cancel handlers are placeholders ([#51](https://github.com/mhnuk2007/bankingapp/issues/51)). A form submission here does not establish a saved schedule. |
 | `/cards`, `/cards/request`, `/cards/:id` | List, request and detail screens. A rejected request can leave the button disabled. Activation, detail shortcuts and saved settings are incomplete ([#61](https://github.com/mhnuk2007/bankingapp/issues/61)). |
 | `/user/profile`, `/user/settings`, `/user/activity`, `/user/notifications` | Use these routes directly. The header profile link, bell action, unread badge and heading are tracked in [#64](https://github.com/mhnuk2007/bankingapp/issues/64). |
@@ -65,7 +63,7 @@ The [root component spec](src/app/app.spec.ts) contains two tests. Creation pass
 
 The [HTTP client](src/app/core/services/api.service.ts) reads `apiUrl` from [environment.ts](src/environments/environment.ts). The default absolute base is `http://localhost:8080/api/v1`. Absolute requests go directly to that origin and bypass the [development proxy](proxy.conf.json).
 
-The production build currently has no file replacement, so it can retain the localhost URL. [environment.production.ts](src/environments/environment.production.ts) exists but its URL omits `/v1`. The [Nginx configuration](nginx.conf) proxies relative `/api/` requests. Check the actual request URL in a built client before deployment ([#44](https://github.com/mhnuk2007/bankingapp/issues/44)).
+The production build replaces the environment file (see `fileReplacements` in [angular.json](angular.json)), so [environment.production.ts](src/environments/environment.production.ts) applies and `apiUrl` is the relative `/api/v1`. The [Nginx configuration](nginx.conf) proxies relative `/api/` requests to the backend, so the built client works behind any host without a hard-coded API origin.
 
 ## Project layout
 
@@ -75,15 +73,11 @@ The production build currently has no file replacement, so it can retain the loc
 
 ## 🤝 Contributing
 
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/amazing-feature`).
-3. Commit your changes (`git commit -m 'Add some amazing feature'`).
-4. Push to the branch (`git push origin feature/amazing-feature`).
-5. Open a Pull Request.
+See the root [CONTRIBUTING.md](../CONTRIBUTING.md) for setup, ground rules, and verification commands. Participation is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md); report security problems privately per [SECURITY.md](../SECURITY.md).
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](../LICENSE).
 
 ## 👨‍💻 Author
 

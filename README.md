@@ -2,7 +2,7 @@
 
 A full-stack banking application built with a **Spring Boot 4.0 / Java 17** backend and an **Angular 21** frontend. It demonstrates core digital banking workflows including JWT authentication with email-OTP MFA, account management, transactions, transfers, simulated bill payments, card management, and activity logging.
 
-> **Learning project. This application is not production-ready.** Use synthetic data in a disposable environment. Payments, external settlement and card issuance are local simulations. The payment form can submit a different account from the one shown ([#58](https://github.com/mhnuk2007/bankingapp/issues/58)), and scheduled transfers can carry two recipients ([#59](https://github.com/mhnuk2007/bankingapp/issues/59)).
+> **Learning project. This application is not production-ready.** Use synthetic data in a disposable environment. Payments, external settlement and card issuance are local simulations, and scheduled transfers can carry two recipients ([#59](https://github.com/mhnuk2007/bankingapp/issues/59)). The goal is an enterprise-ready system; the [roadmap](#roadmap) below is the path from here to there.
 
 See the [backend guide](bank-backend/README.md) for API and database behavior and the [frontend guide](bank-frontend/README.md) for available screens, build requirements and known limitations.
 
@@ -15,6 +15,9 @@ bankingapp/
 ├── db/init.sql           # PostgreSQL bootstrap schema and demo data
 ├── docker-compose.yml    # Docker Compose (Postgres 16, MailHog, Backend, Frontend)
 ├── .env.example          # Environment variables template
+├── .github/              # Issue forms and pull request template
+├── CONTRIBUTING.md       # Contribution guide (see also CODE_OF_CONDUCT.md, SECURITY.md)
+├── LICENSE               # MIT License
 └── README.md             # Project documentation
 ```
 
@@ -47,7 +50,7 @@ bankingapp/
 | Internal transfers | **Local posting** | Exact amounts, retries and concurrent writes remain open concerns ([#4](https://github.com/mhnuk2007/bankingapp/issues/4), [#6](https://github.com/mhnuk2007/bankingapp/issues/6), [#7](https://github.com/mhnuk2007/bankingapp/issues/7)). |
 | External transfers | **Simulated locally** | A matching number transfers between local accounts. An unmatched number takes a debit-only path that can fail on the bootstrap schema ([#3](https://github.com/mhnuk2007/bankingapp/issues/3), [#11](https://github.com/mhnuk2007/bankingapp/issues/11)). |
 | Beneficiaries | **Implemented** | List, add and delete saved recipients. Concurrent duplicate handling is tracked in [#66](https://github.com/mhnuk2007/bankingapp/issues/66). |
-| Bill, utility and merchant payments | **Simulated locally** | No payment provider is involved. Account selection and amount validation remain open ([#58](https://github.com/mhnuk2007/bankingapp/issues/58), [#46](https://github.com/mhnuk2007/bankingapp/issues/46)). |
+| Bill, utility and merchant payments | **Simulated locally** | No payment provider is involved. The selected source account is the one submitted; amount validation and a confirmation step remain open ([#46](https://github.com/mhnuk2007/bankingapp/issues/46)). |
 | Scheduled and recurring instructions | **Storage only** | The API stores instructions without executing them ([#20](https://github.com/mhnuk2007/bankingapp/issues/20)). The scheduled payments screen still has placeholder actions ([#51](https://github.com/mhnuk2007/bankingapp/issues/51)). |
 | Statements & transaction exports | **Partial** | DTOs and text/CSV output; real PDF renderer not yet integrated, Excel not implemented (`#16`, `#23`, `#24`). |
 | Disputes & activity logging | **Implemented (basic)** | Dedicated dispute table refactor tracked in `#25`. |
@@ -105,7 +108,7 @@ sh mvnw spring-boot:run
 
 #### 2. Frontend
 
-The locked install currently fails with a peer dependency conflict ([#60](https://github.com/mhnuk2007/bankingapp/issues/60)). See the [frontend guide](bank-frontend/README.md#getting-started) for details before starting the server.
+Install the locked dependencies and start the dev server. See the [frontend guide](bank-frontend/README.md#getting-started) for compatible Node.js versions.
 
 ```bash
 cd bank-frontend
@@ -126,8 +129,8 @@ See [`.env.example`](.env.example) for the Compose template. The host overrides 
 | `DB_USERNAME` | Database username | Required |
 | `DB_PASSWORD` | Database password | Required |
 | `JWT_SECRET` | Base64-encoded HMAC secret | Required |
-| `JWT_EXPIRATION` | Access token TTL (ms) | Required |
-| `JWT_REFRESH_EXPIRATION` | Refresh token TTL (ms) | Required |
+| `JWT_EXPIRATION` | Access token TTL (ms) | Default `3600000` (1 hour) |
+| `JWT_REFRESH_EXPIRATION` | Refresh token TTL (ms) | Default `604800000` (7 days) |
 | `APP_FRONTEND_URL` | Frontend URL used in email links | Required |
 | `LOG_SECURITY_LEVEL` | Spring Security log level | Default `INFO` |
 | `LOG_APP_LEVEL` | Application log level | Default `INFO` |
@@ -141,7 +144,7 @@ Run these checks separately from the repository root in a POSIX shell. Backend t
 (cd bank-frontend && npm test -- --watch=false)
 ```
 
-The [backend test notes](bank-backend/README.md#testing) explain why the bootstrap schema can reject the user fixture ([#1](https://github.com/mhnuk2007/bankingapp/issues/1), [#2](https://github.com/mhnuk2007/bankingapp/issues/2)). The [frontend test notes](bank-frontend/README.md#scripts-and-tests) describe the failing starter assertion ([#57](https://github.com/mhnuk2007/bankingapp/issues/57)).
+The [backend test notes](bank-backend/README.md#testing) explain the current test setup and why isolated test databases are tracked in [#2](https://github.com/mhnuk2007/bankingapp/issues/2). The [frontend test notes](bank-frontend/README.md#scripts-and-tests) describe the failing starter assertion ([#57](https://github.com/mhnuk2007/bankingapp/issues/57)).
 
 ## 🔐 Security Notes
 * Authentication is **stateless JWT via `Authorization: Bearer` headers** (not cookies), which is why CSRF protection is disabled.
@@ -149,11 +152,27 @@ The [backend test notes](bank-backend/README.md#testing) explain why the bootstr
 * CORS currently allows `http://localhost:4200` and `http://127.0.0.1:4200` (externalization tracked in [#30](https://github.com/mhnuk2007/bankingapp/issues/30)).
 * See open security issues (`area: security`) in [GitHub Issues](https://github.com/mhnuk2007/bankingapp/issues) before any real-data deployment.
 
+## 🗺️ Roadmap
+
+The goal is an **enterprise-ready** banking system. The audit backlog is sequenced into dependency-ordered waves; each wave must land before the next builds on it.
+
+| Wave | Focus | Status |
+| :--- | :--- | :--- |
+| 0 | Hotfixes: secret logging, payment account selection, clean install, production API URL, customer role | ✅ Done |
+| 1 | Foundations: Flyway migrations, isolated tests, CI, database invariants | Next |
+| 2 | Auth & security hardening | Planned |
+| 3 | Money-posting core: exact amounts, idempotency, locking | Planned |
+| 4 | Reporting & API contract | Planned |
+| 5 | Feature completion: scheduling worker, cards, deposits/withdrawals UI | Planned |
+| 6 | Polish: accessibility, responsive layout, frontend tests | Planned |
+
+Until these waves land, treat the system as a learning project: synthetic data only, no real banking use.
+
 ## 🤝 Contributing
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, check open issues, fork the repository, and submit a pull request for any bug fix or enhancement. Participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md), and security problems should be reported privately per [SECURITY.md](SECURITY.md).
 
 ## 📄 License
-This project is open-source and available under the MIT License.
+This project is open-source and available under the [MIT License](LICENSE).
 
 ## 👨‍💻 Author
 
