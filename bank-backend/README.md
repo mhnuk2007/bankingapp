@@ -110,7 +110,7 @@ The resulting constraints can differ from a schema created by Hibernate alone.
 
 | Column | After SQL bootstrap and Hibernate update | Hibernate alone |
 | --- | --- | --- |
-| `users.role` | Required. An explicit null bypasses the database default and fails ([#1](https://github.com/mhnuk2007/bankingapp/issues/1)). | Allows the current test fixture to be saved. |
+| `users.role` | Required. The entity initializes `CUSTOMER` as a server-owned default, so registration and fixtures never insert null. | Required, with the same entity default. |
 | `transfers.to_account_id` | Required. An unmatched external transfer can fail when it supplies null ([#11](https://github.com/mhnuk2007/bankingapp/issues/11)). | Nullable. |
 | `cards.pin` | The bootstrap declares nullable `VARCHAR(10)`. Hibernate widened it to 255 while retaining nullability. | Required `VARCHAR(255)` ([#21](https://github.com/mhnuk2007/bankingapp/issues/21)). |
 
@@ -159,7 +159,7 @@ cd bank-backend
 sh mvnw test
 ```
 
-The context test passed on both schema paths at [c4f4b03](https://github.com/mhnuk2007/bankingapp/tree/c4f4b0319ce98c2faa5496938e000d88935769eb). With the bootstrap table definitions, `ConcurrencyTest` fails while saving the user because its role is null, before any withdrawal runs ([#1](https://github.com/mhnuk2007/bankingapp/issues/1)). With a blank Hibernate-created schema, both tests passed in the recorded run. Report the initialization path with test results. Isolated PostgreSQL tests are tracked in [#2](https://github.com/mhnuk2007/bankingapp/issues/2).
+The context test passed on both schema paths at [c4f4b03](https://github.com/mhnuk2007/bankingapp/tree/c4f4b0319ce98c2faa5496938e000d88935769eb). The user fixture previously failed on the bootstrap schema because its role was null; the entity now defaults the role to `CUSTOMER`. Tests still write to the configured database without isolation, so always use a disposable database and report the initialization path with test results. Isolated PostgreSQL tests are tracked in [#2](https://github.com/mhnuk2007/bankingapp/issues/2).
 
 ## Technology Stack (Actual Dependencies)
 
@@ -173,11 +173,11 @@ The context test passed on both schema paths at [c4f4b03](https://github.com/mhn
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please check open [GitHub Issues](https://github.com/mhnuk2007/bankingapp/issues) and submit a pull request.
+See the root [CONTRIBUTING.md](../CONTRIBUTING.md) for setup, ground rules, and verification commands. Participation is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md); report security problems privately per [SECURITY.md](../SECURITY.md).
 
 ## 📝 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](../LICENSE).
 
 ## Author
 
