@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a reproducible problem in the backend or frontend
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. This is a learning project — use **synthetic data only**.
+        Never paste real account numbers, tokens, OTPs, passwords, or personal
+        information. For security vulnerabilities, do not open an issue; follow
+        [SECURITY.md](https://github.com/mhnuk2007/bankingapp/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Backend (bank-backend)
+        - Frontend (bank-frontend)
+        - Docker / nginx / configuration
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include exact error messages (redacted).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps from a clean checkout, with synthetic data.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, JDK version, Node/npm versions, Docker Compose or manual setup, commit or branch.
+      placeholder: "Windows 11 / JDK 17 / Node 22 / npm 10 / Docker Compose / main @ abc1234"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots (optional)
+      description: Redact tokens, account numbers, and personal data before attaching.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched open issues and this is not a duplicate
+          required: true
+        - label: This report contains no real credentials, tokens, or personal data
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md)
+          required: true

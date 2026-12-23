@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mhnuk2007/bankingapp/security/advisories/new
+    about: Report vulnerabilities privately. Never open a public issue for a security problem.
+  - name: Contributing guide
+    url: https://github.com/mhnuk2007/bankingapp/blob/main/CONTRIBUTING.md
+    about: Setup, ground rules, and how pull requests are reviewed.
+  - name: Code of Conduct
+    url: https://github.com/mhnuk2007/bankingapp/blob/main/CODE_OF_CONDUCT.md
+    about: Community standards and how to report conduct problems privately.

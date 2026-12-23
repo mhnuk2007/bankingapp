@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose an enhancement or a new capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Work in this repository is sequenced in waves (foundations, then auth,
+        then the money-posting core). Please check the
+        [open issues](https://github.com/mhnuk2007/bankingapp/issues) first —
+        your idea may already be tracked, or may depend on an earlier wave.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What is missing or painful today? Who hits it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should the app do? Note backend, frontend, schema, or API changes.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered (optional)
+      description: Other approaches, and why you prefer the proposal.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Backend (bank-backend)
+        - Frontend (bank-frontend)
+        - Both backend and frontend
+        - Docker / nginx / configuration
+        - Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched open issues and this is not a duplicate
+          required: true
+        - label: I understand this is a learning project, not production banking software
+          required: true
