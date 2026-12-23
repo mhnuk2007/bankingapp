@@ -57,25 +57,21 @@ export class ScheduledPaymentsComponent implements OnInit {
 
   onSchedulePayment(): void {
     if (this.scheduledForm.valid) {
-      console.log('Scheduling new payment:', this.scheduledForm.value);
       // TODO: Call payment API service
     }
   }
 
   onCreateRecurringPayment(): void {
     if (this.recurringForm.valid) {
-      console.log('Creating new recurring payment:', this.recurringForm.value);
       // TODO: Call payment API service
     }
   }
 
   onCancelPayment(id: number): void {
-    console.log('Cancelling payment:', id);
     // TODO: Call payment API service
   }
 
   onCancelRecurringPayment(id: number): void {
-    console.log('Cancelling recurring payment:', id);
     // TODO: Call payment API service
   }
 }

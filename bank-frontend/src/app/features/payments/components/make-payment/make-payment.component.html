@@ -44,10 +44,11 @@
     @if (selectedTab() === 'utility') {
     <form [formGroup]="utilityForm" (ngSubmit)="onUtilitySubmit()">
       <div class="form-group">
-        <label for="accountId" class="form-label">From Account</label>
-        <select id="accountId" class="form-control" formControlName="accountId">
+        <label for="utilityFromAccount" class="form-label">From Account</label>
+        <select id="utilityFromAccount" class="form-control" formControlName="fromAccount">
+          <option [ngValue]="null" disabled>-- Select account --</option>
           @for (account of accounts(); track account.id) {
-            <option [value]="account.id">{{ account.nickname || account.accountNumber }} - {{ account.balance | number:'1.2-2' }} {{ account.currency }}</option>
+            <option [ngValue]="account.id">{{ accountLabel(account) }} - {{ account.balance | number:'1.2-2' }} {{ account.currency }}</option>
           }
         </select>
       </div>
@@ -97,10 +98,11 @@
     @if (selectedTab() === 'bill') {
     <form [formGroup]="billForm" (ngSubmit)="onBillSubmit()">
         <div class="form-group">
-          <label for="accountId" class="form-label">From Account</label>
-          <select id="accountId" class="form-control" formControlName="accountId">
+          <label for="billFromAccount" class="form-label">From Account</label>
+          <select id="billFromAccount" class="form-control" formControlName="fromAccount">
+          <option [ngValue]="null" disabled>-- Select account --</option>
             @for (account of accounts(); track account.id) {
-              <option [value]="account.id">{{ account.nickname || account.accountNumber }} - {{ account.balance | number:'1.2-2' }} {{ account.currency }}</option>
+              <option [ngValue]="account.id">{{ accountLabel(account) }} - {{ account.balance | number:'1.2-2' }} {{ account.currency }}</option>
             }
           </select>
         </div>
@@ -143,10 +145,11 @@
     @if (selectedTab() === 'merchant') {
     <form [formGroup]="merchantForm" (ngSubmit)="onMerchantSubmit()">
         <div class="form-group">
-          <label for="accountId" class="form-label">From Account</label>
-          <select id="accountId" class="form-control" formControlName="accountId">
+          <label for="merchantFromAccount" class="form-label">From Account</label>
+          <select id="merchantFromAccount" class="form-control" formControlName="fromAccount">
+          <option [ngValue]="null" disabled>-- Select account --</option>
             @for (account of accounts(); track account.id) {
-              <option [value]="account.id">{{ account.nickname || account.accountNumber }} - {{ account.balance | number:'1.2-2' }} {{ account.currency }}</option>
+              <option [ngValue]="account.id">{{ accountLabel(account) }} - {{ account.balance | number:'1.2-2' }} {{ account.currency }}</option>
             }
           </select>
         </div>

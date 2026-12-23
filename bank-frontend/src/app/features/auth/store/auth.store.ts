@@ -79,9 +79,7 @@ export const AuthStore = signalStore(
                         authService.login(credentials).pipe(
                             tapResponse({
                                 next: (response) => {
-                                    console.log('Login response:', response);
                                     if (response.sessionId) {
-                                        console.log('Session ID present, navigating to OTP');
                                         patchState(store, {
                                             mfaRequired: true,
                                             sessionId: response.sessionId,
