@@ -57,7 +57,7 @@ Run from `bank-frontend/` after installation. [Angular configuration](angular.js
 | `npm run watch` | Rebuild the development configuration as files change. |
 | `npm test -- --watch=false` | Run the Angular unit test target once with Vitest and jsdom. |
 
-The [root component spec](src/app/app.spec.ts) contains two tests. Creation passed in the recorded run. The starter-title test failed because [App](src/app/app.ts) renders a router outlet ([#57](https://github.com/mhnuk2007/bankingapp/issues/57)). The production build may need network access to inline the Google Fonts stylesheet in [index.html](src/index.html) ([#56](https://github.com/mhnuk2007/bankingapp/issues/56)). No lint script or Angular lint target is configured.
+The [root component spec](src/app/app.spec.ts) contains two tests. Creation passed in the recorded run. The starter-title test failed because [App](src/app/app.ts) renders a router outlet ([#57](https://github.com/mhnuk2007/bankingapp/issues/57)). The [production build](angular.json) bundles Inter from `@fontsource-variable/inter`. Once `npm ci` has installed the dependencies, the build can run offline and the browser loads the fonts from the app. No lint script or Angular lint target is configured.
 
 ## API configuration
 
